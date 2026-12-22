@@ -3,8 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#0f172a" />
-  <title>Voucher A4 Generator — Custom Grid & Watermark</title>
+  <meta name="theme-color" content="#0b1220" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Voucher A4 Generator — All-in-One</title>
   <style>
     :root {
       --cols: 4;
@@ -20,7 +23,6 @@
       --code-size: 9.5pt;
       --label-size: 7pt;
       --time-size: 6.5pt;
-      --wm-text: "ရောင်ခြည်ဦး";
       --wm-color: #0f172a;
       --wm-opacity: 0.22;
       --wm-size: 10pt;
@@ -28,307 +30,58 @@
       --wm-x: 0%;
       --wm-y: 0%;
     }
-
     * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      padding: 14px;
-      font-family: system-ui, -apple-system, "Noto Sans Myanmar", sans-serif;
-      background: #0b1220;
-      color: #f8fafc;
-    }
-
-    .app {
-      max-width: 1120px;
-      margin: 0 auto;
-    }
-
-    .panel {
-      background: #141e33;
-      border: 1px solid #283859;
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 16px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-    }
-
-    .panel-header {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-
-    .panel-title {
-      font-size: 16px;
-      font-weight: 800;
-      margin: 0;
-      color: #f8fafc;
-    }
-
-    .badge {
-      font-size: 12px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: #1e3a5f;
-      color: #bae6fd;
-      font-weight: 700;
-    }
-
-    textarea {
-      width: 100%;
-      min-height: 120px;
-      background: #0b1220;
-      color: #f8fafc;
-      border: 1px solid #334155;
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 13px;
-      line-height: 1.45;
-      resize: vertical;
-    }
-
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      margin-top: 10px;
-    }
-
-    button {
-      border: 0;
-      border-radius: 9px;
-      padding: 9px 13px;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-      color: #fff;
-      background: #2563eb;
-    }
-
+    body { margin: 0; padding: 14px; font-family: system-ui, -apple-system, "Noto Sans Myanmar", sans-serif; background: #0b1220; color: #f8fafc; }
+    .app { max-width: 1140px; margin: 0 auto; }
+    .panel { background: #141e33; border: 1px solid #283859; border-radius: 14px; padding: 14px; margin-bottom: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+    .panel-header { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .panel-title { font-size: 16px; font-weight: 800; margin: 0; }
+    .badge { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: #1e3a5f; color: #bae6fd; font-weight: 700; }
+    textarea { width: 100%; min-height: 110px; background: #0b1220; color: #f8fafc; border: 1px solid #334155; border-radius: 10px; padding: 10px 12px; font-size: 13px; line-height: 1.45; resize: vertical; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+    button { border: 0; border-radius: 9px; padding: 9px 13px; font-weight: 700; font-size: 13px; cursor: pointer; color: #fff; background: #2563eb; }
     button.green { background: #16a34a; }
     button.sky { background: #0284c7; }
     button.red { background: #dc2626; }
     button.slate { background: #334155; }
-    button.active { outline: 2px solid #38bdf8; }
-
-    .grid-controls {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .box {
-      background: #0f172a;
-      border: 1px solid #24334d;
-      border-radius: 10px;
-      padding: 10px;
-    }
-
-    .box-title {
-      font-size: 12px;
-      font-weight: 800;
-      color: #93c5fd;
-      margin-bottom: 8px;
-    }
-
-    .field {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 7px;
-      font-size: 12px;
-      color: #e2e8f0;
-    }
-
+    button.amber { background: #d97706; }
+    .grid-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
+    .box { background: #0f172a; border: 1px solid #24334d; border-radius: 10px; padding: 10px; }
+    .box-title { font-size: 12px; font-weight: 800; color: #93c5fd; margin-bottom: 8px; }
+    .field { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; font-size: 12px; color: #e2e8f0; }
     .field:last-child { margin-bottom: 0; }
-
-    .field input[type="text"],
-    .field input[type="number"] {
-      width: 96px;
-      background: #141e33;
-      color: #f8fafc;
-      border: 1px solid #334155;
-      border-radius: 6px;
-      padding: 4px 6px;
-      font-size: 12px;
-    }
-
-    .field input[type="color"] {
-      width: 38px;
-      height: 24px;
-      border: 0;
-      background: transparent;
-      padding: 0;
-      cursor: pointer;
-    }
-
-    .field input[type="range"] {
-      width: 105px;
-      cursor: pointer;
-    }
-
-    .presets {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 6px;
-    }
-
-    .presets button {
-      padding: 5px 8px;
-      font-size: 11px;
-      border-radius: 6px;
-    }
-
-    .toast {
-      margin-top: 8px;
-      font-size: 12px;
-      color: #86efac;
-      min-height: 18px;
-    }
-
-    .preview-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .sheet-a4 {
-      width: 210mm;
-      height: 297mm;
-      background: #ffffff;
-      padding: var(--page-margin);
-      display: grid;
-      grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
-      grid-template-rows: repeat(var(--rows), minmax(0, 1fr));
-      gap: var(--gap);
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
-      border: 1px solid #cbd5e1;
-    }
-
-    .voucher-item {
-      position: relative;
-      border: var(--border-width) var(--border-style) var(--border-color);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 0.4mm 0.8mm;
-      min-width: 0;
-      min-height: 0;
-      background: #ffffff;
-    }
-
-    .v-watermark {
-      position: absolute;
-      left: calc(50% + var(--wm-x));
-      top: calc(50% + var(--wm-y));
-      transform: translate(-50%, -50%) rotate(var(--wm-rotate));
-      color: var(--wm-color);
-      opacity: var(--wm-opacity);
-      font-size: var(--wm-size);
-      font-weight: 800;
-      white-space: nowrap;
-      pointer-events: none;
-      user-select: none;
-      z-index: 0;
-      line-height: 1;
-    }
-
-    .v-label,
-    .v-code,
-    .v-time {
-      position: relative;
-      z-index: 1;
-      white-space: nowrap;
-      max-width: 100%;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .v-label {
-      color: var(--label-color);
-      font-size: var(--label-size);
-      font-weight: 700;
-      line-height: 1.05;
-    }
-
-    .v-code {
-      color: var(--code-color);
-      font-size: var(--code-size);
-      font-weight: 900;
-      line-height: 1.12;
-      letter-spacing: 0.2px;
-    }
-
-    .v-time {
-      color: var(--time-color);
-      font-size: var(--time-size);
-      font-weight: 700;
-      line-height: 1.05;
-    }
-
-    @media (max-width: 820px) {
-      .sheet-a4 {
-        width: 100%;
-        height: auto;
-        aspect-ratio: 210 / 297;
-      }
-    }
-
+    .field input[type="text"], .field input[type="number"], .field select { width: 102px; background: #141e33; color: #f8fafc; border: 1px solid #334155; border-radius: 6px; padding: 4px 6px; font-size: 12px; }
+    .field input[type="color"] { width: 38px; height: 24px; border: 0; background: transparent; padding: 0; cursor: pointer; }
+    .field input[type="range"] { width: 105px; cursor: pointer; }
+    .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .presets button { padding: 5px 8px; font-size: 11px; border-radius: 6px; }
+    .toast { margin-top: 8px; font-size: 12px; color: #86efac; min-height: 18px; }
+    .preview-wrap { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+    .sheet-a4 { width: 210mm; height: 297mm; background: #fff; padding: var(--page-margin); display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); grid-template-rows: repeat(var(--rows), minmax(0, 1fr)); gap: var(--gap); box-shadow: 0 12px 36px rgba(0,0,0,.45); border: 1px solid #cbd5e1; }
+    .voucher-item { position: relative; border: var(--border-width) var(--border-style) var(--border-color); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: .4mm .8mm; min-width: 0; min-height: 0; background: #fff; }
+    .design-classic .voucher-item { border-radius: 0; }
+    .design-header-band .voucher-item { justify-content: flex-start; padding-top: 0; }
+    .design-header-band .v-label { width: 100%; background: #0f172a; color: #fff; padding: .3mm .5mm; margin-bottom: auto; }
+    .design-header-band .v-code { margin-bottom: .2mm; }
+    .design-header-band .v-time { margin-bottom: auto; }
+    .design-ribbon .voucher-item { border-left: 2.2mm solid var(--code-color); border-radius: 0 1.2mm 1.2mm 0; }
+    .design-ticket .voucher-item { border-style: dashed; border-width: .7px; border-radius: 1.5mm; }
+    .design-stamp .voucher-item { border-width: .9px; box-shadow: inset 0 0 0 .4mm rgba(15,23,42,.14); }
+    .design-stamp .v-watermark { opacity: calc(var(--wm-opacity) + .12); border: .5px solid currentColor; padding: .2mm 1mm; border-radius: .8mm; }
+    .v-watermark { position: absolute; left: calc(50% + var(--wm-x)); top: calc(50% + var(--wm-y)); transform: translate(-50%,-50%) rotate(var(--wm-rotate)); color: var(--wm-color); opacity: var(--wm-opacity); font-size: var(--wm-size); font-weight: 800; white-space: nowrap; pointer-events: none; user-select: none; z-index: 0; line-height: 1; }
+    .v-label, .v-code, .v-time { position: relative; z-index: 1; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+    .v-label { color: var(--label-color); font-size: var(--label-size); font-weight: 700; line-height: 1.05; }
+    .v-code { color: var(--code-color); font-size: var(--code-size); font-weight: 900; line-height: 1.12; }
+    .v-time { color: var(--time-color); font-size: var(--time-size); font-weight: 700; line-height: 1.05; }
+    @media (max-width: 820px) { .sheet-a4 { width: 100%; height: auto; aspect-ratio: 210 / 297; } }
     @media print {
-      @page {
-        size: A4 portrait;
-        margin: 0;
-      }
-
-      body {
-        background: #ffffff;
-        padding: 0;
-        margin: 0;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-
-      .app,
-      .preview-wrap {
-        max-width: none;
-        margin: 0;
-        gap: 0;
-      }
-
-      .panel {
-        display: none !important;
-      }
-
-      .sheet-a4 {
-        width: 210mm;
-        height: 297mm;
-        aspect-ratio: auto;
-        border: 0;
-        box-shadow: none;
-        break-after: page;
-        page-break-after: always;
-      }
-
-      .sheet-a4:last-child {
-        break-after: auto;
-        page-break-after: auto;
-      }
-
-      .voucher-item {
-        break-inside: avoid;
-        page-break-inside: avoid;
-      }
+      @page { size: A4 portrait; margin: 0; }
+      body { background: #fff; padding: 0; margin: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .app, .preview-wrap { max-width: none; margin: 0; gap: 0; }
+      .panel { display: none !important; }
+      .sheet-a4 { width: 210mm; height: 297mm; aspect-ratio: auto; border: 0; box-shadow: none; break-after: page; page-break-after: always; }
+      .sheet-a4:last-child { break-after: auto; page-break-after: auto; }
+      .voucher-item { break-inside: avoid; page-break-inside: avoid; }
     }
   </style>
 </head>
@@ -336,337 +89,133 @@
   <div class="app">
     <div class="panel">
       <div class="panel-header">
-        <h1 class="panel-title">Voucher A4 Generator (Custom Grid + Watermark)</h1>
+        <h1 class="panel-title">Voucher A4 Generator (All-in-One)</h1>
         <span class="badge" id="statsBadge">100 codes · 1 sheet</span>
       </div>
-
       <textarea id="codeInput" aria-label="Voucher codes"></textarea>
-
       <div class="toolbar">
+        <button type="button" class="amber" id="installBtn" style="display:none;">App Install တင်မည်</button>
         <button type="button" class="sky" id="pasteBtn">PASTE ချမည်</button>
         <button type="button" class="red" id="clearBtn">စာသားဖျက်မည်</button>
         <button type="button" class="slate" id="sampleBtn">နမူနာ 100 ထည့်မည်</button>
         <button type="button" class="green" id="printBtn">ထုတ်ယူမည် (PRINT / PDF)</button>
+        <button type="button" class="slate" id="iconBtn">Icon PNG ဒေါင်းမည်</button>
         <button type="button" class="slate" id="resetBtn">Default ပြန်ထားမည်</button>
       </div>
       <div class="toast" id="toast">Ready — အဆင်သင့်ထုတ်ယူနိုင်ပါသည်။</div>
-
       <div class="grid-controls">
         <div class="box">
-          <div class="box-title">A4 Grid (ကော်လံ × အတန်း)</div>
-          <div class="field">
-            <label for="colsInput">Columns</label>
-            <input type="number" id="colsInput" min="1" max="10" value="4" />
-          </div>
-          <div class="field">
-            <label for="rowsInput">Rows</label>
-            <input type="number" id="rowsInput" min="1" max="50" value="25" />
-          </div>
-          <div class="field">
-            <label for="gapInput">Gap (mm)</label>
-            <input type="number" id="gapInput" min="0" max="4" step="0.2" value="0.5" />
-          </div>
-          <div class="presets">
-            <button type="button" class="slate" data-grid="4,25">4×25 (100)</button>
-            <button type="button" class="slate" data-grid="5,30">5×30 (150)</button>
-            <button type="button" class="slate" data-grid="6,25">6×25 (150)</button>
-          </div>
+          <div class="box-title">Voucher Design (၅ မျိုး)</div>
+          <div class="field"><label for="designSelect">Style</label><select id="designSelect"><option value="classic">1. Classic Grid</option><option value="header-band">2. Header Band</option><option value="ribbon">3. Corner Ribbon</option><option value="ticket">4. Ticket Cut</option><option value="stamp">5. Bold Stamp</option></select></div>
+          <div class="field"><label for="colsInput">Columns</label><input type="number" id="colsInput" min="1" max="10" value="4" /></div>
+          <div class="field"><label for="rowsInput">Rows</label><input type="number" id="rowsInput" min="1" max="50" value="25" /></div>
+          <div class="presets"><button type="button" class="slate" data-grid="4,25">4×25</button><button type="button" class="slate" data-grid="5,30">5×30</button><button type="button" class="slate" data-grid="6,25">6×25</button></div>
         </div>
-
         <div class="box">
-          <div class="box-title">Label & Time (ပမာဏ / အချိန်)</div>
-          <div class="field">
-            <label><input type="checkbox" id="showLabel" checked /> Label ပြမည်</label>
-            <input type="text" id="labelText" value="1GB" />
-          </div>
-          <div class="field">
-            <label><input type="checkbox" id="showTime" checked /> Time ပြမည်</label>
-            <input type="text" id="timeText" value="12 Hours" />
-          </div>
-          <div class="presets">
-            <button type="button" class="slate" data-label="1GB">1GB</button>
-            <button type="button" class="slate" data-label="3GB">3GB</button>
-            <button type="button" class="slate" data-time="12 Hours">12h</button>
-            <button type="button" class="slate" data-time="1 Day">1d</button>
-            <button type="button" class="slate" data-time="30 Days">30d</button>
-          </div>
+          <div class="box-title">Label & Time</div>
+          <div class="field"><label><input type="checkbox" id="showLabel" checked /> Label</label><input type="text" id="labelText" value="1GB" /></div>
+          <div class="field"><label><input type="checkbox" id="showTime" checked /> Time</label><input type="text" id="timeText" value="12 Hours" /></div>
+          <div class="presets"><button type="button" class="slate" data-label="1GB">1GB</button><button type="button" class="slate" data-label="3GB">3GB</button><button type="button" class="slate" data-time="12 Hours">12h</button><button type="button" class="slate" data-time="1 Day">1d</button><button type="button" class="slate" data-time="30 Days">30d</button></div>
         </div>
-
         <div class="box">
-          <div class="box-title">Colors & Border (အရောင် / ဘောင်)</div>
-          <div class="field">
-            <label for="codeColor">Code Color</label>
-            <input type="color" id="codeColor" value="#dc2626" />
-          </div>
-          <div class="field">
-            <label for="labelColor">Label Color</label>
-            <input type="color" id="labelColor" value="#0f172a" />
-          </div>
-          <div class="field">
-            <label for="timeColor">Time Color</label>
-            <input type="color" id="timeColor" value="#334155" />
-          </div>
-          <div class="field">
-            <label for="borderColor">Border Color</label>
-            <input type="color" id="borderColor" value="#475569" />
-          </div>
+          <div class="box-title">Colors & Sizes</div>
+          <div class="field"><label for="codeColor">Code Color</label><input type="color" id="codeColor" value="#dc2626" /></div>
+          <div class="field"><label for="labelColor">Label Color</label><input type="color" id="labelColor" value="#0f172a" /></div>
+          <div class="field"><label for="borderColor">Border Color</label><input type="color" id="borderColor" value="#475569" /></div>
+          <div class="field"><label for="codeSize">Code (pt)</label><input type="range" id="codeSize" min="6" max="16" step="0.5" value="9.5" /></div>
         </div>
-
-        <div class="box">
-          <div class="box-title">Font Sizes (စာလုံးအရွယ်အစား)</div>
-          <div class="field">
-            <label for="codeSize">Code (pt)</label>
-            <input type="range" id="codeSize" min="6" max="16" step="0.5" value="9.5" />
-          </div>
-          <div class="field">
-            <label for="labelSize">Label (pt)</label>
-            <input type="range" id="labelSize" min="4.5" max="12" step="0.5" value="7" />
-          </div>
-          <div class="field">
-            <label for="timeSize">Time (pt)</label>
-            <input type="range" id="timeSize" min="4.5" max="12" step="0.5" value="6.5" />
-          </div>
-        </div>
-
         <div class="box">
           <div class="box-title">Watermark (ရောင်ခြည်ဦး)</div>
-          <div class="field">
-            <label><input type="checkbox" id="wmEnabled" checked /> Watermark</label>
-            <input type="text" id="wmText" value="ရောင်ခြည်ဦး" />
-          </div>
-          <div class="field">
-            <label for="wmColor">Color</label>
-            <input type="color" id="wmColor" value="#0f172a" />
-          </div>
-          <div class="field">
-            <label for="wmOpacity">Opacity</label>
-            <input type="range" id="wmOpacity" min="0.05" max="0.6" step="0.01" value="0.22" />
-          </div>
-          <div class="field">
-            <label for="wmSize">Size (pt)</label>
-            <input type="range" id="wmSize" min="6" max="22" step="0.5" value="10" />
-          </div>
-          <div class="field">
-            <label for="wmRotate">Rotate (°)</label>
-            <input type="range" id="wmRotate" min="-45" max="45" step="1" value="-12" />
-          </div>
-          <div class="field">
-            <label for="wmX">Move X (%)</label>
-            <input type="range" id="wmX" min="-45" max="45" step="1" value="0" />
-          </div>
-          <div class="field">
-            <label for="wmY">Move Y (%)</label>
-            <input type="range" id="wmY" min="-45" max="45" step="1" value="0" />
-          </div>
-          <div class="presets">
-            <button type="button" class="slate" data-wm-y="-25">အပေါ်</button>
-            <button type="button" class="slate" data-wm-y="0">အလယ်</button>
-            <button type="button" class="slate" data-wm-y="25">အောက်</button>
-          </div>
+          <div class="field"><label><input type="checkbox" id="wmEnabled" checked /> Show</label><input type="text" id="wmText" value="ရောင်ခြည်ဦး" /></div>
+          <div class="field"><label for="wmOpacity">Opacity</label><input type="range" id="wmOpacity" min="0.05" max="0.6" step="0.01" value="0.22" /></div>
+          <div class="field"><label for="wmRotate">Rotate (°)</label><input type="range" id="wmRotate" min="-45" max="45" step="1" value="-12" /></div>
+          <div class="field"><label for="wmX">Move X (%)</label><input type="range" id="wmX" min="-45" max="45" step="1" value="0" /></div>
+          <div class="field"><label for="wmY">Move Y (%)</label><input type="range" id="wmY" min="-45" max="45" step="1" value="0" /></div>
         </div>
       </div>
     </div>
-
     <div class="preview-wrap" id="previewWrap"></div>
   </div>
-
   <script>
-    const STORAGE_KEY = "voucher_a4_custom_v1";
-    const DEFAULTS = {
-      cols: 4,
-      rows: 25,
-      gap: 0.5,
-      showLabel: true,
-      labelText: "1GB",
-      showTime: true,
-      timeText: "12 Hours",
-      codeColor: "#dc2626",
-      labelColor: "#0f172a",
-      timeColor: "#334155",
-      borderColor: "#475569",
-      codeSize: 9.5,
-      labelSize: 7,
-      timeSize: 6.5,
-      wmEnabled: true,
-      wmText: "ရောင်ခြည်ဦး",
-      wmColor: "#0f172a",
-      wmOpacity: 0.22,
-      wmSize: 10,
-      wmRotate: -12,
-      wmX: 0,
-      wmY: 0
-    };
-
+    const STORAGE_KEY = "voucher_a4_all_in_one_v1";
+    const DEFAULTS = { design:"classic", cols:4, rows:25, gap:0.5, showLabel:true, labelText:"1GB", showTime:true, timeText:"12 Hours", codeColor:"#dc2626", labelColor:"#0f172a", timeColor:"#334155", borderColor:"#475569", codeSize:9.5, labelSize:7, timeSize:6.5, wmEnabled:true, wmText:"ရောင်ခြည်ဦး", wmColor:"#0f172a", wmOpacity:0.22, wmSize:10, wmRotate:-12, wmX:0, wmY:0 };
     const $ = (id) => document.getElementById(id);
     const toast = (msg) => { $("toast").textContent = msg; };
-
-    function makeSampleCodes(count = 100) {
-      const chars = "abcdefghjkmnpqrstuvwxyz23456789";
-      return Array.from({ length: count }, (_, i) => {
-        let code = "";
-        for (let j = 0; j < 7; j++) {
-          code += chars[(i * 7 + j * 13 + 5) % chars.length];
-        }
-        return code;
-      }).join("\n");
-    }
-
-    function loadState() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-        return { ...DEFAULTS, ...saved };
-      } catch {
-        return { ...DEFAULTS };
-      }
-    }
-
+    function makeSampleCodes(count=100){ const ch="abcdefghjkmnpqrstuvwxyz23456789"; return Array.from({length:count},(_,i)=>Array.from({length:7},(_,j)=>ch[(i*7+j*13+5)%ch.length]).join("")).join("\n"); }
+    function loadState(){ try{ return {...DEFAULTS, ...JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}")}; }catch{ return {...DEFAULTS}; } }
     let state = loadState();
-
-    function syncControls() {
-      $("colsInput").value = state.cols;
-      $("rowsInput").value = state.rows;
-      $("gapInput").value = state.gap;
-      $("showLabel").checked = state.showLabel;
-      $("labelText").value = state.labelText;
-      $("showTime").checked = state.showTime;
-      $("timeText").value = state.timeText;
-      $("codeColor").value = state.codeColor;
-      $("labelColor").value = state.labelColor;
-      $("timeColor").value = state.timeColor;
-      $("borderColor").value = state.borderColor;
-      $("codeSize").value = state.codeSize;
-      $("labelSize").value = state.labelSize;
-      $("timeSize").value = state.timeSize;
-      $("wmEnabled").checked = state.wmEnabled;
-      $("wmText").value = state.wmText;
-      $("wmColor").value = state.wmColor;
-      $("wmOpacity").value = state.wmOpacity;
-      $("wmSize").value = state.wmSize;
-      $("wmRotate").value = state.wmRotate;
-      $("wmX").value = state.wmX;
-      $("wmY").value = state.wmY;
+    function syncControls(){
+      $("designSelect").value=state.design; $("colsInput").value=state.cols; $("rowsInput").value=state.rows;
+      $("showLabel").checked=state.showLabel; $("labelText").value=state.labelText; $("showTime").checked=state.showTime; $("timeText").value=state.timeText;
+      $("codeColor").value=state.codeColor; $("labelColor").value=state.labelColor; $("borderColor").value=state.borderColor; $("codeSize").value=state.codeSize;
+      $("wmEnabled").checked=state.wmEnabled; $("wmText").value=state.wmText; $("wmOpacity").value=state.wmOpacity; $("wmRotate").value=state.wmRotate; $("wmX").value=state.wmX; $("wmY").value=state.wmY;
     }
-
-    function applyCssVars() {
+    function applyCssVars(){
       const r = document.documentElement.style;
-      r.setProperty("--cols", state.cols);
-      r.setProperty("--rows", state.rows);
-      r.setProperty("--gap", `${state.gap}mm`);
-      r.setProperty("--code-color", state.codeColor);
-      r.setProperty("--label-color", state.labelColor);
-      r.setProperty("--time-color", state.timeColor);
-      r.setProperty("--border-color", state.borderColor);
-      r.setProperty("--code-size", `${state.codeSize}pt`);
-      r.setProperty("--label-size", `${state.labelSize}pt`);
-      r.setProperty("--time-size", `${state.timeSize}pt`);
-      r.setProperty("--wm-color", state.wmColor);
-      r.setProperty("--wm-opacity", state.wmOpacity);
-      r.setProperty("--wm-size", `${state.wmSize}pt`);
-      r.setProperty("--wm-rotate", `${state.wmRotate}deg`);
-      r.setProperty("--wm-x", `${state.wmX}%`);
-      r.setProperty("--wm-y", `${state.wmY}%`);
+      r.setProperty("--cols",state.cols); r.setProperty("--rows",state.rows); r.setProperty("--gap",`${state.gap}mm`);
+      r.setProperty("--code-color",state.codeColor); r.setProperty("--label-color",state.labelColor); r.setProperty("--time-color",state.timeColor); r.setProperty("--border-color",state.borderColor);
+      r.setProperty("--code-size",`${state.codeSize}pt`); r.setProperty("--label-size",`${state.labelSize}pt`); r.setProperty("--time-size",`${state.timeSize}pt`);
+      r.setProperty("--wm-color",state.wmColor); r.setProperty("--wm-opacity",state.wmOpacity); r.setProperty("--wm-size",`${state.wmSize}pt`);
+      r.setProperty("--wm-rotate",`${state.wmRotate}deg`); r.setProperty("--wm-x",`${state.wmX}%`); r.setProperty("--wm-y",`${state.wmY}%`);
     }
-
-    function escapeHtml(s) {
-      return String(s).replace(/[&<>"']/g, (c) => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[c]));
-    }
-
-    function parseCodes(raw) {
-      return raw
-        .split(/[\r\n,\t]+/)
-        .map((s) => s.trim())
-        .filter(Boolean);
-    }
-
-    function render() {
+    const esc = (s) => String(s).replace(/[&<>"']/g,(c)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    const parseCodes = (raw) => raw.split(/[\r\n,\t]+/).map((s)=>s.trim()).filter(Boolean);
+    function render(){
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       applyCssVars();
-
       const codes = parseCodes($("codeInput").value);
       const perPage = Math.max(1, state.cols * state.rows);
-      const sheetsCount = Math.max(1, Math.ceil(codes.length / perPage));
-      $("statsBadge").textContent = `${codes.length} codes · ${state.cols}×${state.rows} · ${sheetsCount} sheet${sheetsCount > 1 ? "s" : ""}`;
-
-      const wrap = $("previewWrap");
-      wrap.innerHTML = "";
-
-      const wmHtml = state.wmEnabled && state.wmText.trim()
-        ? `<div class="v-watermark">${escapeHtml(state.wmText.trim())}</div>`
-        : "";
-      const labelHtml = state.showLabel && state.labelText.trim()
-        ? `<div class="v-label">${escapeHtml(state.labelText.trim())}</div>`
-        : "";
-      const timeHtml = state.showTime && state.timeText.trim()
-        ? `<div class="v-time">${escapeHtml(state.timeText.trim())}</div>`
-        : "";
-
-      for (let s = 0; s < sheetsCount; s++) {
-        const chunk = codes.slice(s * perPage, (s + 1) * perPage);
+      const sheets = Math.max(1, Math.ceil(codes.length / perPage));
+      $("statsBadge").textContent = `${codes.length} codes · ${state.design} · ${sheets} sheet${sheets>1?"s":""}`;
+      const wrap = $("previewWrap"); wrap.innerHTML = "";
+      const wmHtml = state.wmEnabled && state.wmText.trim() ? `<div class="v-watermark">${esc(state.wmText.trim())}</div>` : "";
+      const lblHtml = state.showLabel && state.labelText.trim() ? `<div class="v-label">${esc(state.labelText.trim())}</div>` : "";
+      const tmHtml = state.showTime && state.timeText.trim() ? `<div class="v-time">${esc(state.timeText.trim())}</div>` : "";
+      for(let s=0;s<sheets;s++){
         const sheet = document.createElement("div");
-        sheet.className = "sheet-a4";
-        sheet.innerHTML = chunk.map((code) => `
-          <div class="voucher-item">
-            ${wmHtml}
-            ${labelHtml}
-            <div class="v-code">${escapeHtml(code)}</div>
-            ${timeHtml}
-          </div>
-        `).join("");
+        sheet.className = `sheet-a4 design-${state.design}`;
+        sheet.innerHTML = codes.slice(s*perPage,(s+1)*perPage).map((c)=>`<div class="voucher-item">${wmHtml}${lblHtml}<div class="v-code">${esc(c)}</div>${tmHtml}</div>`).join("");
         wrap.appendChild(sheet);
       }
     }
-
-    function bindInputs() {
-      const map = [
-        ["colsInput", "cols", "int", 1, 10],
-        ["rowsInput", "rows", "int", 1, 50],
-        ["gapInput", "gap", "float", 0, 4],
-        ["showLabel", "showLabel", "bool"],
-        ["labelText", "labelText", "str"],
-        ["showTime", "showTime", "bool"],
-        ["timeText", "timeText", "str"],
-        ["codeColor", "codeColor", "str"],
-        ["labelColor", "labelColor", "str"],
-        ["timeColor", "timeColor", "str"],
-        ["borderColor", "borderColor", "str"],
-        ["codeSize", "codeSize", "float", 6, 16],
-        ["labelSize", "labelSize", "float", 4.5, 12],
-        ["timeSize", "timeSize", "float", 4.5, 12],
-        ["wmEnabled", "wmEnabled", "bool"],
-        ["wmText", "wmText", "str"],
-        ["wmColor", "wmColor", "str"],
-        ["wmOpacity", "wmOpacity", "float", 0.05, 0.6],
-        ["wmSize", "wmSize", "float", 6, 22],
-        ["wmRotate", "wmRotate", "int", -45, 45],
-        ["wmX", "wmX", "int", -45, 45],
-        ["wmY", "wmY", "int", -45, 45]
-      ];
-
-      for (const [id, key, type, min, max] of map) {
-        const el = $(id);
-        const handler = () => {
-          if (type === "bool") state[key] = el.checked;
-          else if (type === "int") state[key] = Math.min(max, Math.max(min, parseInt(el.value || min, 10)));
-          else if (type === "float") state[key] = Math.min(max, Math.max(min, parseFloat(el.value || min)));
-          else state[key] = el.value;
-          render();
-        };
-        el.addEventListener("input", handler);
-        el.addEventListener("change", handler);
+    function bindInputs(){
+      const map = [["designSelect","design","str"],["colsInput","cols","int",1,10],["rowsInput","rows","int",1,50],["showLabel","showLabel","bool"],["labelText","labelText","str"],["showTime","showTime","bool"],["timeText","timeText","str"],["codeColor","codeColor","str"],["labelColor","labelColor","str"],["borderColor","borderColor","str"],["codeSize","codeSize","float",6,16],["wmEnabled","wmEnabled","bool"],["wmText","wmText","str"],["wmOpacity","wmOpacity","float",.05,.6],["wmRotate","wmRotate","int",-45,45],["wmX","wmX","int",-45,45],["wmY","wmY","int",-45,45]];
+      for(const [id,key,type,min,max] of map){
+        const el=$(id), fn=()=>{ if(type==="bool") state[key]=el.checked; else if(type==="int") state[key]=Math.min(max,Math.max(min,parseInt(el.value||min,10))); else if(type==="float") state[key]=Math.min(max,Math.max(min,parseFloat(el.value||min))); else state[key]=el.value; render(); };
+        el.addEventListener("input",fn); el.addEventListener("change",fn);
       }
-
-      document.querySelectorAll("[data-grid]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const [c, r] = btn.dataset.grid.split(",").map(Number);
-          state.cols = c;
-          state.rows = r;
-          syncControls();
-          render();
-          toast(`Grid ကို ${c}×${r} သို့ ပြောင်းလိုက်ပါပြီ။`);
+      document.querySelectorAll("[data-grid]").forEach((b)=>b.addEventListener("click",()=>{ const [c,r]=b.dataset.grid.split(",").map(Number); state.cols=c; state.rows=r; syncControls(); render(); }));
+      document.querySelectorAll("[data-label]").forEach((b)=>b.addEventListener("click",()=>{ state.showLabel=true; state.labelText=b.dataset.label; syncControls(); render(); }));
+      document.querySelectorAll("[data-time]").forEach((b)=>b.addEventListener("click",()=>{ state.showTime=true; state.timeText=b.dataset.time; syncControls(); render(); }));
+      $("pasteBtn").addEventListener("click", async ()=>{ try{ if(navigator.clipboard?.readText){ const t=await navigator.clipboard.readText(); if(t?.trim()){ $("codeInput").value=t.trim(); render(); toast("Clipboard မှ Paste ချပြီးပါပြီ။"); return; } } }catch{} $("codeInput").focus(); toast("အကွက်ထဲ ဖိနှိပ်ပြီး Paste ချပါ။"); });
+      $("clearBtn").addEventListener("click",()=>{ $("codeInput").value=""; render(); });
+      $("sampleBtn").addEventListener("click",()=>{ $("codeInput").value=makeSampleCodes(100); render(); });
+      $("resetBtn").addEventListener("click",()=>{ state={...DEFAULTS}; localStorage.removeItem(STORAGE_KEY); syncControls(); render(); });
+      $("printBtn").addEventListener("click",()=>window.print());
+      $("iconBtn").addEventListener("click",()=>{
+        [192,512].forEach((size)=>{
+          const cv=document.createElement("canvas"); cv.width=size; cv.height=size;
+          const ctx=cv.getContext("2d");
+          ctx.fillStyle="#0b1220"; ctx.fillRect(0,0,size,size);
+          ctx.fillStyle="#2563eb"; ctx.beginPath(); ctx.roundRect(size*.12,size*.12,size*.76,size*.76,size*.14); ctx.fill();
+          ctx.fillStyle="#fff"; ctx.font=`900 ${Math.round(size*.26)}px system-ui,sans-serif`; ctx.textAlign="center"; ctx.textBaseline="middle";
+          ctx.fillText("A4",size/2,size/2);
+          const a=document.createElement("a"); a.href=cv.toDataURL("image/png"); a.download=`icon-${size}.png`; a.click();
         });
+        toast("icon-192.png နဲ့ icon-512.png ဒေါင်းနေပါပြီ — Repo root ထဲ တင်ပေးပါ။");
       });
-
-      document.querySelectorAll("[data-label]").forEach((btn) => {
-        btn.addEvent
+      $("codeInput").addEventListener("input",render);
+    }
+    let deferredPrompt=null;
+    window.addEventListener("beforeinstallprompt",(e)=>{ e.preventDefault(); deferredPrompt=e; $("installBtn").style.display="inline-block"; });
+    $("installBtn").addEventListener("click",async()=>{ if(!deferredPrompt)return; deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt=null; $("installBtn").style.display="none"; });
+    try {
+      const manifest = { name:"Voucher A4 Generator", short_name:"Voucher A4", start_url:"./", scope:"./", display:"standalone", background_color:"#0b1220", theme_color:"#0b1220", icons:[{src:"icon-192.png",sizes:"192x192",type:"image/png"},{src:"icon-512.png",sizes:"512x512",type:"image/png"}] };
+      const blob = new Blob([JSON.stringify(manifest)],{type:"application/manifest+json"});
+      const link = document.createElement("link"); link.rel="manifest"; link.href=URL.createObjectURL(blob); document.head.appendChild(link);
+    } catch {}
+    $("codeInput").value = makeSampleCodes(100);
+    syncControls(); bindInputs(); render();
+  </script>
+</body>
+</html>
