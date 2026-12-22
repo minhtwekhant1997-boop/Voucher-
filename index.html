@@ -2,110 +2,154 @@
 <html lang="my">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>MaungKham Voucher (A4)</title>
-  <meta name="theme-color" content="#0f172a" />
-  <link rel="manifest" id="pwa-manifest" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Voucher A4 (4×25)</title>
   <style>
+    :root { --code-color: #dc2626; }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #e2e8f0; }
-    .panel { max-width: 960px; margin: 16px auto; padding: 16px; background: #1e293b; border-radius: 12px; }
-    h1 { margin: 0 0 10px; font-size: 18px; }
-    .row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
-    input, textarea, button { border-radius: 8px; border: 1px solid #334155; font-size: 14px; }
-    input, textarea { background: #0f172a; color: #f8fafc; padding: 10px; }
-    textarea { width: 100%; min-height: 150px; font-family: ui-monospace, monospace; }
-    button { background: #22c55e; color: #052e16; font-weight: 700; padding: 10px 16px; cursor: pointer; border: none; }
-    button.secondary { background: #38bdf8; color: #082f49; }
-    .sheet {
-      width: 210mm; min-height: 297mm; margin: 12px auto; padding: 5mm;
-      background: #fff; color: #000; page-break-after: always;
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
     }
-    table { width: 100%; height: 287mm; border-collapse: collapse; table-layout: fixed; }
-    td {
-      border: 1px solid #111; text-align: center; vertical-align: middle;
-      font-size: 13pt; font-weight: 700; padding: 2px; word-break: break-all;
+    .panel {
+      max-width: 960px;
+      margin: 0 auto 16px;
+      background: #1e293b;
+      padding: 14px;
+      border-radius: 12px;
+    }
+    textarea {
+      width: 100%;
+      min-height: 140px;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 10px;
+    }
+    .row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 10px;
+    }
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      background: #22c55e;
+      color: #052e16;
+    }
+    button.secondary { background: #38bdf8; color: #082f49; }
+    button.danger { background: #f87171; color: #450a0a; }
+    .meta { margin-left: auto; font-size: 14px; color: #cbd5e1; }
+    .sheet-a4 {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      background: #fff;
+      padding: 5mm;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-rows: repeat(25, 11.2mm);
+      gap: 0.4mm;
+    }
+    .voucher-item {
+      border: 0.5px dashed #64748b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 1mm;
+      overflow: hidden;
+    }
+    .v-code {
+      color: var(--code-color);
+      font-weight: 800;
+      font-size: 10pt;
+      line-height: 1;
+      white-space: nowrap;
     }
     @media print {
-      body { background: #fff; }
-      .panel, .no-print { display: none !important; }
-      .sheet { margin: 0; padding: 5mm; width: 210mm; height: 297mm; }
+      @page { size: A4 portrait; margin: 5mm; }
+      body { background: #fff; padding: 0; margin: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .panel { display: none !important; }
+      .sheet-a4 { width: 200mm; height: 287mm; min-height: 0; padding: 0; overflow: hidden; }
+      .voucher-item { border-style: solid; border-width: 0.4px; }
     }
   </style>
 </head>
 <body>
-  <div class="panel no-print">
-    <h1>မောင်းခမ်း-ဆိုလာ ဝိုင်ဖိုင် — Voucher A4 (4×25)</h1>
+  <div class="panel">
+    <textarea id="codeInput" placeholder="Code တွေကို တစ်ကြောင်းတစ်ခု paste လုပ်ပါ..."></textarea>
     <div class="row">
-      <input id="prefix" value="1 GB: " placeholder="Prefix (ဥပမာ 1 GB: )" />
-      <button id="installBtn" class="secondary" style="display:none;">Install App</button>
-      <button onclick="window.print()">Print / Save PDF (A4)</button>
+      <button type="button" class="danger" id="clearBtn">စာသားဖျက်မည်</button>
+      <button type="button" class="secondary" id="pasteBtn">PASTE ချမည်</button>
+      <label style="display:flex;align-items:center;gap:6px;">
+        Code Color:
+        <input type="color" id="colorPicker" value="#dc2626" />
+      </label>
+      <button type="button" onclick="window.print()">ထုတ်ယူမည် (PRINT / PDF)</button>
+      <span class="meta" id="codeCount">0 codes</span>
     </div>
-    <textarea id="codes" placeholder="Code တွေကို တစ်ကြောင်းတစ်ခု paste လုပ်ပါ..."></textarea>
   </div>
 
-  <div id="sheets"></div>
+  <div class="sheet-a4" id="sheet"></div>
 
   <script>
-    const svgIcon = encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="36" fill="#0f172a"/><text x="96" y="114" font-size="64" text-anchor="middle" fill="#22c55e" font-family="sans-serif" font-weight="700">MK</text></svg>`);
-    const manifest = {
-      name: "MaungKham Voucher",
-      short_name: "Voucher",
-      start_url: "./",
-      display: "standalone",
-      background_color: "#0f172a",
-      theme_color: "#0f172a",
-      icons: [{ src: `data:image/svg+xml,${svgIcon}`, sizes: "192x192 512x512", type: "image/svg+xml" }]
-    };
-    document.getElementById("pwa-manifest").href =
-      "data:application/manifest+json," + encodeURIComponent(JSON.stringify(manifest));
+    const codeInput = document.getElementById('codeInput');
+    const codeCount = document.getElementById('codeCount');
+    const colorPicker = document.getElementById('colorPicker');
+    const sheet = document.getElementById('sheet');
 
-    let deferredPrompt;
-    window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      const btn = document.getElementById("installBtn");
-      btn.style.display = "inline-block";
-      btn.onclick = async () => {
-        btn.style.display = "none";
-        deferredPrompt.prompt();
-        await deferredPrompt.userChoice;
-        deferredPrompt = null;
-      };
-    });
+    const savedColor = localStorage.getItem('voucherCodeColor') || '#dc2626';
+    colorPicker.value = savedColor;
+    document.documentElement.style.setProperty('--code-color', savedColor);
 
-    const codesEl = document.getElementById("codes");
-    const prefixEl = document.getElementById("prefix");
-    const sheetsEl = document.getElementById("sheets");
-
-    function render() {
-      const prefix = prefixEl.value;
-      const list = codesEl.value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
-      const perPage = 100; // 4 columns x 25 rows
-      const pages = Math.max(1, Math.ceil(list.length / perPage));
-      sheetsEl.innerHTML = "";
-
-      for (let p = 0; p < pages; p++) {
-        const sheet = document.createElement("div");
-        sheet.className = "sheet";
-        const table = document.createElement("table");
-        for (let r = 0; r < 25; r++) {
-          const tr = document.createElement("tr");
-          for (let c = 0; c < 4; c++) {
-            const idx = p * perPage + c * 25 + r;
-            const td = document.createElement("td");
-            td.textContent = list[idx] ? `${prefix}${list[idx]}` : "";
-            tr.appendChild(td);
-          }
-          table.appendChild(tr);
-        }
-        sheet.appendChild(table);
-        sheetsEl.appendChild(sheet);
-      }
+    function parseCodes(text) {
+      return text.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
     }
 
-    codesEl.addEventListener("input", render);
-    prefixEl.addEventListener("input", render);
+    function escapeHtml(s) {
+      return s.replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    }
+
+    function render() {
+      const codes = parseCodes(codeInput.value);
+      codeCount.textContent = `${codes.length} codes`;
+      const pageCodes = codes.length
+        ? codes.slice(0, 100)
+        : Array.from({ length: 100 }, (_, i) => `CODE-${i + 1}`);
+      sheet.innerHTML = pageCodes
+        .map(code => `<div class="voucher-item"><div class="v-code">${escapeHtml(code)}</div></div>`)
+        .join('');
+    }
+
+    document.getElementById('clearBtn').addEventListener('click', () => {
+      codeInput.value = '';
+      render();
+    });
+
+    document.getElementById('pasteBtn').addEventListener('click', async () => {
+      try {
+        codeInput.value = (await navigator.clipboard.readText()).trim();
+        render();
+      } catch {
+        codeInput.focus();
+      }
+    });
+
+    colorPicker.addEventListener('input', (e) => {
+      localStorage.setItem('voucherCodeColor', e.target.value);
+      document.documentElement.style.setProperty('--code-color', e.target.value);
+    });
+
+    codeInput.addEventListener('input', render);
     render();
   </script>
 </body>
