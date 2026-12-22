@@ -7,9 +7,10 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <link rel="manifest" href="./manifest.webmanifest" />
-  <link rel="apple-touch-icon" href="./icon-192.png" />
-  <title>Voucher A4 Generator — Original + 4 Designs</title>
+  <meta name="apple-mobile-web-app-title" content="Voucher A4" />
+  <link id="dynamicManifest" rel="manifest" />
+  <link id="appleIcon" rel="apple-touch-icon" />
+  <title>Voucher A4 Generator — Single File</title>
   <style>
     :root {
       --cols: 4;
@@ -97,7 +98,7 @@
   <div class="app">
     <div class="panel">
       <div class="panel-header">
-        <h1 class="panel-title">Voucher A4 Generator (Original + 4 Designs)</h1>
+        <h1 class="panel-title">Voucher A4 Generator (Single File)</h1>
         <span class="badge" id="statsBadge">100 codes · 1 sheet</span>
       </div>
       <textarea id="codeInput"></textarea>
@@ -110,7 +111,7 @@
         <button type="button" class="slate" id="iconBtn">Icon PNG ဒေါင်းမည်</button>
         <button type="button" class="slate" id="resetBtn">Default ပြန်ထားမည်</button>
       </div>
-      <div class="toast" id="toast">Ready — မူလ PWA setup ဖြင့် အဆင်သင့်ပါ။</div>
+      <div class="toast" id="toast">Single-file mode — iOS/Android မှာ Add to Home Screen သုံးနိုင်ပါတယ်။</div>
       <div class="grid-controls">
         <div class="box">
           <div class="box-title">Design & Grid</div>
@@ -141,6 +142,46 @@
     const $ = (id) => document.getElementById(id);
     const toast = (m) => { $("toast").textContent = m; };
     const esc = (s) => String(s).replace(/[&<>"']/g,(c)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    function makeIconDataUrl(sz){
+      const cv=document.createElement("canvas"); cv.width=sz; cv.height=sz; const ctx=cv.getContext("2d");
+      ctx.fillStyle="#0b1220"; ctx.fillRect(0,0,sz,sz); ctx.fillStyle="#2563eb"; ctx.fillRect(sz*.14,sz*.14,sz*.72,sz*.72);
+      ctx.fillStyle="#fff"; ctx.font=`900 ${Math.round(sz*.28)}px system-ui`; ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.fillText("A4",sz/2,sz/2);
+      return cv.toDataURL("image/png");
+    }
+    function setupEmbeddedPwa(){
+      const icon192 = makeIconDataUrl(192);
+      const icon512 = makeIconDataUrl(512);
+      $("appleIcon").href = icon192;
+      const manifest = {
+        name: "Voucher A4 Generator",
+        short_name: "Voucher A4",
+        start_url: location.href,
+        display: "standalone",
+        background_color: "#0b1220",
+        theme_color: "#0b1220",
+        icons: [
+          { src: icon192, sizes: "192x192", type: "image/png" },
+          { src: icon512, sizes: "512x512", type: "image/png" }
+        ]
+      };
+      const mBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+      $("dynamicManifest").href = URL.createObjectURL(mBlob);
+
+      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+        const swCode = `
+          const CACHE = "voucher-single-v1";
+          self.addEventListener("install", (e) => {
+            e.waitUntil(caches.open(CACHE).then((c) => c.addAll([self.registration.scope])).then(() => self.skipWaiting()));
+          });
+          self.addEventListener("fetch", (e) => {
+            if (e.request.method !== "GET") return;
+            e.respondWith(caches.match(e.request).then((r) => r || fetch(e.request).catch(() => caches.match(self.registration.scope))));
+          });
+        `;
+        const swUrl = URL.createObjectURL(new Blob([swCode], { type: "application/javascript" }));
+        navigator.serviceWorker.register(swUrl).catch(() => {});
+      }
+    }
     function makeSampleCodes(n=100){ const ch="abcdefghjkmnpqrstuvwxyz23456789"; return Array.from({length:n},(_,i)=>Array.from({length:7},(_,j)=>ch[(i*7+j*13+5)%ch.length]).join("")).join("\n"); }
     function loadState(){ try{ return {...DEFAULTS, ...JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}")}; }catch{ return {...DEFAULTS}; } }
     let state = loadState();
@@ -190,10 +231,7 @@
       $("printBtn").addEventListener("click",()=>window.print());
       $("iconBtn").addEventListener("click",()=>{
         [192,512].forEach((sz)=>{
-          const cv=document.createElement("canvas"); cv.width=sz; cv.height=sz; const ctx=cv.getContext("2d");
-          ctx.fillStyle="#0b1220"; ctx.fillRect(0,0,sz,sz); ctx.fillStyle="#2563eb"; ctx.fillRect(sz*.14,sz*.14,sz*.72,sz*.72);
-          ctx.fillStyle="#fff"; ctx.font=`900 ${Math.round(sz*.28)}px system-ui`; ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.fillText("A4",sz/2,sz/2);
-          const a=document.createElement("a"); a.href=cv.toDataURL("image/png"); a.download=`icon-${sz}.png`; a.click();
+          const a=document.createElement("a"); a.href=makeIconDataUrl(sz); a.download=`icon-${sz}.png`; a.click();
         });
         toast("icon-192.png နဲ့ icon-512.png ဒေါင်းနေပါပြီ။");
       });
@@ -202,11 +240,7 @@
     let deferredPrompt=null;
     window.addEventListener("beforeinstallprompt",(e)=>{ e.preventDefault(); deferredPrompt=e; $("installBtn").style.display="inline-block"; });
     $("installBtn").addEventListener("click",async()=>{ if(!deferredPrompt)return; deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt=null; $("installBtn").style.display="none"; });
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
-      });
-    }
+    setupEmbeddedPwa();
     $("codeInput").value = makeSampleCodes(100);
     syncControls(); bind(); render();
   </script>
