@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#0b1220" />
   <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
   <title>Voucher A4 Generator — Original + 4 Designs</title>
   <style>
     :root {
@@ -106,7 +110,7 @@
         <button type="button" class="slate" id="iconBtn">Icon PNG ဒေါင်းမည်</button>
         <button type="button" class="slate" id="resetBtn">Default ပြန်ထားမည်</button>
       </div>
-      <div class="toast" id="toast">Ready — နဂို Horizontal ပုံစံဖြင့် အဆင်သင့်ပါ။</div>
+      <div class="toast" id="toast">Ready — မူလ PWA setup ဖြင့် အဆင်သင့်ပါ။</div>
       <div class="grid-controls">
         <div class="box">
           <div class="box-title">Design & Grid</div>
@@ -198,11 +202,11 @@
     let deferredPrompt=null;
     window.addEventListener("beforeinstallprompt",(e)=>{ e.preventDefault(); deferredPrompt=e; $("installBtn").style.display="inline-block"; });
     $("installBtn").addEventListener("click",async()=>{ if(!deferredPrompt)return; deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt=null; $("installBtn").style.display="none"; });
-    try {
-      const manifest = { name:"Voucher A4 Generator", short_name:"Voucher A4", start_url:"./", scope:"./", display:"standalone", background_color:"#0b1220", theme_color:"#0b1220", icons:[{src:"icon-192.png",sizes:"192x192",type:"image/png"},{src:"icon-512.png",sizes:"512x512",type:"image/png"}] };
-      const blob = new Blob([JSON.stringify(manifest)],{type:"application/manifest+json"});
-      const link = document.createElement("link"); link.rel="manifest"; link.href=URL.createObjectURL(blob); document.head.appendChild(link);
-    } catch {}
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
     $("codeInput").value = makeSampleCodes(100);
     syncControls(); bind(); render();
   </script>
