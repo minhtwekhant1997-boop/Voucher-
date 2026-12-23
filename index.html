@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-title" content="Voucher A4" />
   <link id="dynamicManifest" rel="manifest" />
   <link id="appleIcon" rel="apple-touch-icon" />
-  <title>Voucher A4 Generator — Single File</title>
+  <title>Voucher A4 Generator — Single File Custom</title>
   <style>
     :root {
       --cols: 4;
@@ -34,12 +34,12 @@
     }
     * { box-sizing: border-box; }
     body { margin: 0; padding: 14px; font-family: system-ui, -apple-system, "Noto Sans Myanmar", sans-serif; background: #0b1220; color: #f8fafc; }
-    .app { max-width: 1140px; margin: 0 auto; }
+    .app { max-width: 1180px; margin: 0 auto; }
     .panel { background: #141e33; border: 1px solid #283859; border-radius: 14px; padding: 14px; margin-bottom: 16px; }
     .panel-header { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 10px; }
     .panel-title { font-size: 16px; font-weight: 800; margin: 0; }
     .badge { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: #1e3a5f; color: #bae6fd; font-weight: 700; }
-    textarea { width: 100%; min-height: 100px; background: #0b1220; color: #f8fafc; border: 1px solid #334155; border-radius: 10px; padding: 10px; font-size: 13px; }
+    textarea { width: 100%; min-height: 96px; background: #0b1220; color: #f8fafc; border: 1px solid #334155; border-radius: 10px; padding: 10px; font-size: 13px; }
     .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     button { border: 0; border-radius: 9px; padding: 8px 12px; font-weight: 700; font-size: 13px; cursor: pointer; color: #fff; background: #2563eb; }
     button.green { background: #16a34a; }
@@ -47,18 +47,21 @@
     button.red { background: #dc2626; }
     button.slate { background: #334155; }
     button.amber { background: #d97706; }
-    .grid-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 10px; margin-top: 12px; }
+    button.mini { padding: 4px 8px; font-size: 11px; border-radius: 6px; }
+    .grid-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-top: 12px; }
     .box { background: #0f172a; border: 1px solid #24334d; border-radius: 10px; padding: 10px; }
-    .box-title { font-size: 12px; font-weight: 800; color: #93c5fd; margin-bottom: 8px; }
-    .field { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; font-size: 12px; }
+    .box-title { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 800; color: #93c5fd; margin-bottom: 8px; }
+    .field { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px; font-size: 12px; }
     .field:last-child { margin-bottom: 0; }
+    .ctrl-pair { display: flex; align-items: center; gap: 6px; }
     .field input[type="text"], .field input[type="number"], .field select { width: 104px; background: #141e33; color: #f8fafc; border: 1px solid #334155; border-radius: 6px; padding: 4px 6px; font-size: 12px; }
+    .field input.num-sm { width: 56px; text-align: right; }
     .field input[type="color"] { width: 38px; height: 24px; border: 0; background: transparent; padding: 0; }
-    .field input[type="range"] { width: 104px; }
+    .field input[type="range"] { width: 92px; }
     .toast { margin-top: 8px; font-size: 12px; color: #86efac; min-height: 18px; }
     .preview-wrap { display: flex; flex-direction: column; align-items: center; gap: 16px; }
     .sheet-a4 { width: 210mm; height: 297mm; background: #fff; padding: var(--page-margin); display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); grid-template-rows: repeat(var(--rows), minmax(0, 1fr)); gap: var(--gap); border: 1px solid #cbd5e1; }
-    .voucher-item { position: relative; border: var(--border-width) solid var(--border-color); display: flex; align-items: center; justify-content: space-between; gap: 1.5mm; padding: 0 1.8mm; min-width: 0; min-height: 0; background: #fff; }
+    .voucher-item { position: relative; border: var(--border-width) solid var(--border-color); display: flex; align-items: center; justify-content: space-between; gap: 1.5mm; padding: 0 1.8mm; min-width: 0; min-height: 0; background: #fff; overflow: hidden; }
     .v-meta { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 0.2mm; position: relative; z-index: 1; flex-shrink: 0; }
     .v-label { color: var(--label-color); font-size: var(--label-size); font-weight: 700; line-height: 1; white-space: nowrap; }
     .v-time { color: var(--time-color); font-size: var(--time-size); font-weight: 600; line-height: 1; white-space: nowrap; }
@@ -98,7 +101,7 @@
   <div class="app">
     <div class="panel">
       <div class="panel-header">
-        <h1 class="panel-title">Voucher A4 Generator (Single File)</h1>
+        <h1 class="panel-title">Voucher A4 Generator — Single File Custom</h1>
         <span class="badge" id="statsBadge">100 codes · 1 sheet</span>
       </div>
       <textarea id="codeInput"></textarea>
@@ -111,138 +114,273 @@
         <button type="button" class="slate" id="iconBtn">Icon PNG ဒေါင်းမည်</button>
         <button type="button" class="slate" id="resetBtn">Default ပြန်ထားမည်</button>
       </div>
-      <div class="toast" id="toast">Single-file mode — iOS/Android မှာ Add to Home Screen သုံးနိုင်ပါတယ်။</div>
+      <div class="toast" id="toast">Single-file ready — Code size နဲ့ ရောင်ခြည်ဦး watermark ကို စိတ်ကြိုက်ချိန်ညှိနိုင်ပါတယ်။</div>
+
       <div class="grid-controls">
         <div class="box">
-          <div class="box-title">Design & Grid</div>
-          <div class="field"><label for="designSelect">Design</label><select id="designSelect"><option value="original">1. Original (ဘယ်/ညာ)</option><option value="stack">2. Center Stack</option><option value="band">3. Header Band</option><option value="ribbon">4. Left Ribbon</option><option value="ticket">5. Ticket Cut</option></select></div>
+          <div class="box-title"><span>Design & Grid</span></div>
+          <div class="field">
+            <label for="designSelect">Design</label>
+            <select id="designSelect">
+              <option value="original">1. Original (ဘယ်/ညာ)</option>
+              <option value="stack">2. Center Stack</option>
+              <option value="band">3. Header Band</option>
+              <option value="ribbon">4. Left Ribbon</option>
+              <option value="ticket">5. Ticket Cut</option>
+            </select>
+          </div>
           <div class="field"><label for="colsInput">Columns</label><input type="number" id="colsInput" min="1" max="10" value="4" /></div>
           <div class="field"><label for="rowsInput">Rows</label><input type="number" id="rowsInput" min="1" max="50" value="25" /></div>
         </div>
+
         <div class="box">
-          <div class="box-title">Label & Time</div>
+          <div class="box-title"><span>Code & Label Custom</span></div>
+          <div class="field">
+            <label for="codeSizeRange">Code Size (pt)</label>
+            <div class="ctrl-pair">
+              <input type="range" id="codeSizeRange" min="5" max="18" step="0.2" value="8.8" />
+              <input type="number" class="num-sm" id="codeSizeNum" min="5" max="18" step="0.2" value="8.8" />
+            </div>
+          </div>
+          <div class="field"><label for="codeColor">Code Color</label><input type="color" id="codeColor" value="#dc2626" /></div>
           <div class="field"><label><input type="checkbox" id="showLabel" checked /> Label</label><input type="text" id="labelText" value="1GB" /></div>
           <div class="field"><label><input type="checkbox" id="showTime" /> Time</label><input type="text" id="timeText" value="12h" /></div>
-          <div class="field"><label for="codeColor">Code Color</label><input type="color" id="codeColor" value="#dc2626" /></div>
         </div>
+
         <div class="box">
-          <div class="box-title">Watermark (ရောင်ခြည်ဦး)</div>
+          <div class="box-title">
+            <span>Watermark (ရောင်ခြည်ဦး)</span>
+            <button type="button" class="slate mini" id="wmCenterBtn">အလယ်ပြန်ထား</button>
+          </div>
           <div class="field"><label><input type="checkbox" id="wmEnabled" checked /> Show</label><input type="text" id="wmText" value="ရောင်ခြည်ဦး" /></div>
-          <div class="field"><label for="wmOpacity">Opacity</label><input type="range" id="wmOpacity" min="0.05" max="0.6" step="0.01" value="0.18" /></div>
-          <div class="field"><label for="wmX">Move X</label><input type="range" id="wmX" min="-45" max="45" step="1" value="0" /></div>
-          <div class="field"><label for="wmY">Move Y</label><input type="range" id="wmY" min="-45" max="45" step="1" value="0" /></div>
+          <div class="field">
+            <label for="wmSizeRange">Size (pt)</label>
+            <div class="ctrl-pair">
+              <input type="range" id="wmSizeRange" min="4" max="24" step="0.5" value="8.5" />
+              <input type="number" class="num-sm" id="wmSizeNum" min="4" max="24" step="0.5" value="8.5" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="wmXRange">ဘယ် / ညာ (%)</label>
+            <div class="ctrl-pair">
+              <input type="range" id="wmXRange" min="-60" max="60" step="1" value="0" />
+              <input type="number" class="num-sm" id="wmXNum" min="-60" max="60" step="1" value="0" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="wmYRange">အထက် / အောက် (%)</label>
+            <div class="ctrl-pair">
+              <input type="range" id="wmYRange" min="-60" max="60" step="1" value="0" />
+              <input type="number" class="num-sm" id="wmYNum" min="-60" max="60" step="1" value="0" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="wmRotateRange">Rotate (deg)</label>
+            <div class="ctrl-pair">
+              <input type="range" id="wmRotateRange" min="-45" max="45" step="1" value="-10" />
+              <input type="number" class="num-sm" id="wmRotateNum" min="-45" max="45" step="1" value="-10" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="wmOpacityRange">Opacity</label>
+            <div class="ctrl-pair">
+              <input type="range" id="wmOpacityRange" min="0.03" max="0.7" step="0.01" value="0.18" />
+              <input type="color" id="wmColor" value="#0f172a" />
+            </div>
+          </div>
         </div>
       </div>
     </div>
     <div class="preview-wrap" id="previewWrap"></div>
   </div>
+
   <script>
-    const STORAGE_KEY = "voucher_a4_orig_v1";
-    const DEFAULTS = { design:"original", cols:4, rows:25, gap:0.5, showLabel:true, labelText:"1GB", showTime:false, timeText:"12h", codeColor:"#dc2626", borderColor:"#64748b", codeSize:8.8, labelSize:6, timeSize:5.8, wmEnabled:true, wmText:"ရောင်ခြည်ဦး", wmColor:"#0f172a", wmOpacity:0.18, wmSize:8.5, wmRotate:-10, wmX:0, wmY:0 };
+    const STORAGE_KEY = "voucher_a4_single_custom_v1";
+    const DEFAULTS = {
+      design: "original", cols: 4, rows: 25, gap: 0.5,
+      showLabel: true, labelText: "1GB", showTime: false, timeText: "12h",
+      codeColor: "#dc2626", borderColor: "#64748b", codeSize: 8.8, labelSize: 6, timeSize: 5.8,
+      wmEnabled: true, wmText: "ရောင်ခြည်ဦး", wmColor: "#0f172a", wmOpacity: 0.18,
+      wmSize: 8.5, wmRotate: -10, wmX: 0, wmY: 0
+    };
     const $ = (id) => document.getElementById(id);
     const toast = (m) => { $("toast").textContent = m; };
-    const esc = (s) => String(s).replace(/[&<>"']/g,(c)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-    function makeIconDataUrl(sz){
-      const cv=document.createElement("canvas"); cv.width=sz; cv.height=sz; const ctx=cv.getContext("2d");
-      ctx.fillStyle="#0b1220"; ctx.fillRect(0,0,sz,sz); ctx.fillStyle="#2563eb"; ctx.fillRect(sz*.14,sz*.14,sz*.72,sz*.72);
-      ctx.fillStyle="#fff"; ctx.font=`900 ${Math.round(sz*.28)}px system-ui`; ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.fillText("A4",sz/2,sz/2);
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+
+    function makeIconDataUrl(sz) {
+      const cv = document.createElement("canvas"); cv.width = sz; cv.height = sz;
+      const ctx = cv.getContext("2d");
+      ctx.fillStyle = "#0b1220"; ctx.fillRect(0, 0, sz, sz);
+      ctx.fillStyle = "#2563eb"; ctx.fillRect(sz * 0.14, sz * 0.14, sz * 0.72, sz * 0.72);
+      ctx.fillStyle = "#fff"; ctx.font = `900 ${Math.round(sz * 0.28)}px system-ui`;
+      ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("A4", sz / 2, sz / 2);
       return cv.toDataURL("image/png");
     }
-    function setupEmbeddedPwa(){
-      const icon192 = makeIconDataUrl(192);
-      const icon512 = makeIconDataUrl(512);
-      $("appleIcon").href = icon192;
-      const manifest = {
-        name: "Voucher A4 Generator",
-        short_name: "Voucher A4",
-        start_url: location.href,
-        display: "standalone",
-        background_color: "#0b1220",
-        theme_color: "#0b1220",
-        icons: [
-          { src: icon192, sizes: "192x192", type: "image/png" },
-          { src: icon512, sizes: "512x512", type: "image/png" }
-        ]
-      };
-      const mBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
-      $("dynamicManifest").href = URL.createObjectURL(mBlob);
 
-      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
-        const swCode = `
-          const CACHE = "voucher-single-v1";
-          self.addEventListener("install", (e) => {
-            e.waitUntil(caches.open(CACHE).then((c) => c.addAll([self.registration.scope])).then(() => self.skipWaiting()));
-          });
-          self.addEventListener("fetch", (e) => {
-            if (e.request.method !== "GET") return;
-            e.respondWith(caches.match(e.request).then((r) => r || fetch(e.request).catch(() => caches.match(self.registration.scope))));
-          });
-        `;
-        const swUrl = URL.createObjectURL(new Blob([swCode], { type: "application/javascript" }));
-        navigator.serviceWorker.register(swUrl).catch(() => {});
-      }
+    function setupEmbeddedPwa() {
+      try {
+        const icon192 = makeIconDataUrl(192);
+        const icon512 = makeIconDataUrl(512);
+        $("appleIcon").href = icon192;
+        const manifest = {
+          name: "Voucher A4 Generator",
+          short_name: "Voucher A4",
+          start_url: "./",
+          display: "standalone",
+          background_color: "#0b1220",
+          theme_color: "#0b1220",
+          icons: [
+            { src: icon192, sizes: "192x192", type: "image/png" },
+            { src: icon512, sizes: "512x512", type: "image/png" }
+          ]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+        $("dynamicManifest").href = URL.createObjectURL(blob);
+      } catch {}
     }
-    function makeSampleCodes(n=100){ const ch="abcdefghjkmnpqrstuvwxyz23456789"; return Array.from({length:n},(_,i)=>Array.from({length:7},(_,j)=>ch[(i*7+j*13+5)%ch.length]).join("")).join("\n"); }
-    function loadState(){ try{ return {...DEFAULTS, ...JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}")}; }catch{ return {...DEFAULTS}; } }
+
+    function makeSampleCodes(n = 100) {
+      const ch = "abcdefghjkmnpqrstuvwxyz23456789";
+      return Array.from({ length: n }, (_, i) => Array.from({ length: 7 }, (_, j) => ch[(i * 7 + j * 13 + 5) % ch.length]).join("")).join("\n");
+    }
+
+    function loadState() {
+      try { return { ...DEFAULTS, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") }; }
+      catch { return { ...DEFAULTS }; }
+    }
     let state = loadState();
-    function syncControls(){
-      $("designSelect").value=state.design; $("colsInput").value=state.cols; $("rowsInput").value=state.rows;
-      $("showLabel").checked=state.showLabel; $("labelText").value=state.labelText; $("showTime").checked=state.showTime; $("timeText").value=state.timeText;
-      $("codeColor").value=state.codeColor; $("wmEnabled").checked=state.wmEnabled; $("wmText").value=state.wmText;
-      $("wmOpacity").value=state.wmOpacity; $("wmX").value=state.wmX; $("wmY").value=state.wmY;
+
+    function syncControls() {
+      $("designSelect").value = state.design;
+      $("colsInput").value = state.cols;
+      $("rowsInput").value = state.rows;
+      $("codeSizeRange").value = state.codeSize; $("codeSizeNum").value = state.codeSize;
+      $("codeColor").value = state.codeColor;
+      $("showLabel").checked = state.showLabel; $("labelText").value = state.labelText;
+      $("showTime").checked = state.showTime; $("timeText").value = state.timeText;
+      $("wmEnabled").checked = state.wmEnabled; $("wmText").value = state.wmText;
+      $("wmSizeRange").value = state.wmSize; $("wmSizeNum").value = state.wmSize;
+      $("wmXRange").value = state.wmX; $("wmXNum").value = state.wmX;
+      $("wmYRange").value = state.wmY; $("wmYNum").value = state.wmY;
+      $("wmRotateRange").value = state.wmRotate; $("wmRotateNum").value = state.wmRotate;
+      $("wmOpacityRange").value = state.wmOpacity; $("wmColor").value = state.wmColor;
     }
-    function applyVars(){
+
+    function applyVars() {
       const r = document.documentElement.style;
-      r.setProperty("--cols",state.cols); r.setProperty("--rows",state.rows); r.setProperty("--gap",`${state.gap}mm`);
-      r.setProperty("--code-color",state.codeColor); r.setProperty("--border-color",state.borderColor);
-      r.setProperty("--code-size",`${state.codeSize}pt`); r.setProperty("--label-size",`${state.labelSize}pt`); r.setProperty("--time-size",`${state.timeSize}pt`);
-      r.setProperty("--wm-color",state.wmColor); r.setProperty("--wm-opacity",state.wmOpacity); r.setProperty("--wm-size",`${state.wmSize}pt`);
-      r.setProperty("--wm-rotate",`${state.wmRotate}deg`); r.setProperty("--wm-x",`${state.wmX}%`); r.setProperty("--wm-y",`${state.wmY}%`);
+      r.setProperty("--cols", state.cols);
+      r.setProperty("--rows", state.rows);
+      r.setProperty("--gap", `${state.gap}mm`);
+      r.setProperty("--code-color", state.codeColor);
+      r.setProperty("--border-color", state.borderColor);
+      r.setProperty("--code-size", `${state.codeSize}pt`);
+      r.setProperty("--label-size", `${state.labelSize}pt`);
+      r.setProperty("--time-size", `${state.timeSize}pt`);
+      r.setProperty("--wm-color", state.wmColor);
+      r.setProperty("--wm-opacity", state.wmOpacity);
+      r.setProperty("--wm-size", `${state.wmSize}pt`);
+      r.setProperty("--wm-rotate", `${state.wmRotate}deg`);
+      r.setProperty("--wm-x", `${state.wmX}%`);
+      r.setProperty("--wm-y", `${state.wmY}%`);
     }
-    function render(){
+
+    function render() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       applyVars();
-      const codes = $("codeInput").value.split(/[\r\n,\t]+/).map(s=>s.trim()).filter(Boolean);
+      const codes = $("codeInput").value.split(/[\r\n,\t]+/).map((s) => s.trim()).filter(Boolean);
       const perPage = Math.max(1, state.cols * state.rows);
       const sheets = Math.max(1, Math.ceil(codes.length / perPage));
-      $("statsBadge").textContent = `${codes.length} codes · ${state.design} · ${sheets} sheet${sheets>1?"s":""}`;
+      $("statsBadge").textContent = `${codes.length} codes · ${state.design} · ${state.codeSize}pt · ${sheets} sheet${sheets > 1 ? "s" : ""}`;
       const wrap = $("previewWrap"); wrap.innerHTML = "";
       const wmHtml = state.wmEnabled && state.wmText.trim() ? `<div class="v-watermark">${esc(state.wmText.trim())}</div>` : "";
       const lbl = state.showLabel && state.labelText.trim() ? `<span class="v-label">${esc(state.labelText.trim())}</span>` : "";
       const tm = state.showTime && state.timeText.trim() ? `<span class="v-time">${esc(state.timeText.trim())}</span>` : "";
       const meta = (lbl || tm) ? `<div class="v-meta">${lbl}${tm}</div>` : "";
-      for(let s=0;s<sheets;s++){
+      for (let s = 0; s < sheets; s++) {
         const sheet = document.createElement("div");
         sheet.className = `sheet-a4 design-${state.design}`;
-        sheet.innerHTML = codes.slice(s*perPage,(s+1)*perPage).map(c=>`<div class="voucher-item">${wmHtml}${meta}<div class="v-code">${esc(c)}</div></div>`).join("");
+        sheet.innerHTML = codes.slice(s * perPage, (s + 1) * perPage)
+          .map((c) => `<div class="voucher-item">${wmHtml}${meta}<div class="v-code">${esc(c)}</div></div>`).join("");
         wrap.appendChild(sheet);
       }
     }
-    function bind(){
-      const map = [["designSelect","design","str"],["colsInput","cols","int",1,10],["rowsInput","rows","int",1,50],["showLabel","showLabel","bool"],["labelText","labelText","str"],["showTime","showTime","bool"],["timeText","timeText","str"],["codeColor","codeColor","str"],["wmEnabled","wmEnabled","bool"],["wmText","wmText","str"],["wmOpacity","wmOpacity","float",.05,.6],["wmX","wmX","int",-45,45],["wmY","wmY","int",-45,45]];
-      for(const [id,k,t,min,max] of map){
-        const el=$(id), fn=()=>{ if(t==="bool") state[k]=el.checked; else if(t==="int") state[k]=Math.min(max,Math.max(min,parseInt(el.value||min,10))); else if(t==="float") state[k]=Math.min(max,Math.max(min,parseFloat(el.value||min))); else state[k]=el.value; render(); };
-        el.addEventListener("input",fn); el.addEventListener("change",fn);
-      }
-      $("pasteBtn").addEventListener("click",async()=>{ try{ if(navigator.clipboard?.readText){ const t=await navigator.clipboard.readText(); if(t?.trim()){ $("codeInput").value=t.trim(); render(); toast("Paste ချပြီးပါပြီ။"); return; } } }catch{} $("codeInput").focus(); toast("အကွက်ထဲ ဖိနှိပ်ပြီး Paste ချပါ။"); });
-      $("clearBtn").addEventListener("click",()=>{ $("codeInput").value=""; render(); });
-      $("sampleBtn").addEventListener("click",()=>{ $("codeInput").value=makeSampleCodes(100); render(); });
-      $("resetBtn").addEventListener("click",()=>{ state={...DEFAULTS}; localStorage.removeItem(STORAGE_KEY); syncControls(); render(); });
-      $("printBtn").addEventListener("click",()=>window.print());
-      $("iconBtn").addEventListener("click",()=>{
-        [192,512].forEach((sz)=>{
-          const a=document.createElement("a"); a.href=makeIconDataUrl(sz); a.download=`icon-${sz}.png`; a.click();
+
+    function linkPair(rangeId, numId, key, min, max, isInt = false) {
+      const rg = $(rangeId), nm = $(numId);
+      const update = (raw) => {
+        const parsed = isInt ? parseInt(raw, 10) : parseFloat(raw);
+        if (Number.isNaN(parsed)) return;
+        const val = clamp(parsed, min, max);
+        state[key] = val;
+        rg.value = val;
+        nm.value = val;
+        render();
+      };
+      rg.addEventListener("input", () => update(rg.value));
+      nm.addEventListener("input", () => update(nm.value));
+      nm.addEventListener("change", () => update(nm.value));
+    }
+
+    function bind() {
+      $("designSelect").addEventListener("change", () => { state.design = $("designSelect").value; render(); });
+      $("colsInput").addEventListener("input", () => { state.cols = clamp(parseInt($("colsInput").value || 4, 10), 1, 10); render(); });
+      $("rowsInput").addEventListener("input", () => { state.rows = clamp(parseInt($("rowsInput").value || 25, 10), 1, 50); render(); });
+      $("codeColor").addEventListener("input", () => { state.codeColor = $("codeColor").value; render(); });
+      $("showLabel").addEventListener("change", () => { state.showLabel = $("showLabel").checked; render(); });
+      $("labelText").addEventListener("input", () => { state.labelText = $("labelText").value; render(); });
+      $("showTime").addEventListener("change", () => { state.showTime = $("showTime").checked; render(); });
+      $("timeText").addEventListener("input", () => { state.timeText = $("timeText").value; render(); });
+      $("wmEnabled").addEventListener("change", () => { state.wmEnabled = $("wmEnabled").checked; render(); });
+      $("wmText").addEventListener("input", () => { state.wmText = $("wmText").value; render(); });
+      $("wmColor").addEventListener("input", () => { state.wmColor = $("wmColor").value; render(); });
+      $("wmOpacityRange").addEventListener("input", () => { state.wmOpacity = clamp(parseFloat($("wmOpacityRange").value), 0.03, 0.7); render(); });
+
+      linkPair("codeSizeRange", "codeSizeNum", "codeSize", 5, 18, false);
+      linkPair("wmSizeRange", "wmSizeNum", "wmSize", 4, 24, false);
+      linkPair("wmXRange", "wmXNum", "wmX", -60, 60, true);
+      linkPair("wmYRange", "wmYNum", "wmY", -60, 60, true);
+      linkPair("wmRotateRange", "wmRotateNum", "wmRotate", -45, 45, true);
+
+      $("wmCenterBtn").addEventListener("click", () => {
+        state.wmX = 0; state.wmY = 0; state.wmRotate = -10;
+        syncControls(); render(); toast("ရောင်ခြည်ဦးကို အလယ်ပြန်ထားပြီးပါပြီ။");
+      });
+
+      $("pasteBtn").addEventListener("click", async () => {
+        try {
+          if (navigator.clipboard?.readText) {
+            const t = await navigator.clipboard.readText();
+            if (t?.trim()) { $("codeInput").value = t.trim(); render(); toast("Paste ချပြီးပါပြီ။"); return; }
+          }
+        } catch {}
+        $("codeInput").focus(); toast("အကွက်ထဲ ဖိနှိပ်ပြီး Paste ချပါ။");
+      });
+      $("clearBtn").addEventListener("click", () => { $("codeInput").value = ""; render(); });
+      $("sampleBtn").addEventListener("click", () => { $("codeInput").value = makeSampleCodes(100); render(); });
+      $("resetBtn").addEventListener("click", () => { state = { ...DEFAULTS }; localStorage.removeItem(STORAGE_KEY); syncControls(); render(); });
+      $("printBtn").addEventListener("click", () => window.print());
+      $("iconBtn").addEventListener("click", () => {
+        [192, 512].forEach((sz) => {
+          const a = document.createElement("a"); a.href = makeIconDataUrl(sz); a.download = `icon-${sz}.png`; a.click();
         });
         toast("icon-192.png နဲ့ icon-512.png ဒေါင်းနေပါပြီ။");
       });
-      $("codeInput").addEventListener("input",render);
+      $("codeInput").addEventListener("input", render);
     }
-    let deferredPrompt=null;
-    window.addEventListener("beforeinstallprompt",(e)=>{ e.preventDefault(); deferredPrompt=e; $("installBtn").style.display="inline-block"; });
-    $("installBtn").addEventListener("click",async()=>{ if(!deferredPrompt)return; deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt=null; $("installBtn").style.display="none"; });
+
+    let deferredPrompt = null;
+    window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredPrompt = e; $("installBtn").style.display = "inline-block"; });
+    $("installBtn").addEventListener("click", async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; $("installBtn").style.display = "none";
+    });
+
     setupEmbeddedPwa();
     $("codeInput").value = makeSampleCodes(100);
-    syncControls(); bind(); render();
+    syncControls();
+    bind();
+    render();
   </script>
 </body>
 </html>
